@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graduate Programs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-text {
+            background: #24f8c7;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.2s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+         /* .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        } */
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-graduation-cap text-3xl text-indigo-600 mr-3"></i>
+                        <span class="text-xl font-bold gradient-text">Graduate Programs</span>
+                    </div>
+                    
+                </div>
+                <div class="flex items-center">
+                    
+                    <button class="md:hidden ml-4" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-2xl text-gray-700"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+       
+       
+    </nav>
+
+    
+    <section class="pt-16 min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-indigo-50 to-purple-50"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+                        Advance Your Career with
+                        <span class="gradient-text">Graduate Programs</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8">
+                        Join thousands of professionals who have transformed their careers through our world-class graduate programs. Flexible learning options, expert faculty, and industry connections await.
+                    </p>
+                   
+                    <div class="mt-8 flex items-center space-x-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-indigo-600">50+</div>
+                            <div class="text-gray-600">Programs</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-indigo-600">10K+</div>
+                            <div class="text-gray-600">Graduates</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-indigo-600">95%</div>
+                            <div class="text-gray-600">Employment Rate</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://picsum.photos/seed/graduate/600/400" alt="Graduate Students" class="rounded-2xl shadow-2xl">
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-lg shadow-lg">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Accredited Programs</div>
+                                <div class="text-sm text-gray-600">Globally recognized</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="programs" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Explore Our Programs</h2>
+                <p class="text-xl text-gray-600">Choose from a wide range of specialized graduate programs</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover scroll-reveal">
+                    <div class="h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+                        <i class="fas fa-laptop-code text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3">Computer Science</h3>
+                        <p class="text-gray-600 mb-4">Advanced studies in AI, machine learning, and software engineering</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1"></i> 2 years</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-user mr-1"></i> Full-time</span>
+                        </div>
+                       
+                    </div>
+                </div>
+
+               
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover scroll-reveal">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+                        <i class="fas fa-chart-line text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3">Business Administration</h3>
+                        <p class="text-gray-600 mb-4">MBA program with specializations in finance, marketing, and leadership</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1"></i> 2 years</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-user mr-1"></i> Part-time</span>
+                        </div>
+                       
+                    </div>
+                </div>
+
+               
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover scroll-reveal">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
+                        <i class="fas fa-dna text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3">Biotechnology</h3>
+                        <p class="text-gray-600 mb-4">Cutting-edge research in genetic engineering and pharmaceutical sciences</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1"></i> 2.5 years</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-user mr-1"></i> Full-time</span>
+                        </div>
+                       
+                    </div>
+                </div>
+
+              
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover scroll-reveal">
+                    <div class="h-48 bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center">
+                        <i class="fas fa-heartbeat text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3">Public Health</h3>
+                        <p class="text-gray-600 mb-4">Address global health challenges through research and policy</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1"></i> 2 years</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-user mr-1"></i> Full-time</span>
+                        </div>
+                        
+                    </div>
+                </div>
+
+             
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover scroll-reveal">
+                    <div class="h-48 bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center">
+                        <i class="fas fa-balance-scale text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3">Law</h3>
+                        <p class="text-gray-600 mb-4">Juris Doctor program with specialized legal tracks</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1"></i> 3 years</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-user mr-1"></i> Full-time</span>
+                        </div>
+                       
+                    </div>
+                </div>
+
+              
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover scroll-reveal">
+                    <div class="h-48 bg-gradient-to-br from-indigo-400 to-indigo-600 flex items-center justify-center">
+                        <i class="fas fa-brain text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3">Psychology</h3>
+                        <p class="text-gray-600 mb-4">Advanced studies in clinical and research psychology</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1"></i> 2-3 years</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-user mr-1"></i> Flexible</span>
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section id="benefits" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Why Choose Our Graduate Programs?</h2>
+                <p class="text-xl text-gray-600">Experience excellence in graduate education</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center scroll-reveal">
+                    <div class="bg-indigo-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-3xl text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Expert Faculty</h3>
+                    <p class="text-gray-600">Learn from industry leaders and renowned researchers</p>
+                </div>
+
+                <div class="text-center scroll-reveal">
+                    <div class="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-briefcase text-3xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Career Support</h3>
+                    <p class="text-gray-600">Dedicated career services and alumni network</p>
+                </div>
+
+                <div class="text-center scroll-reveal">
+                    <div class="bg-purple-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-flask text-3xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Research Opportunities</h3>
+                    <p class="text-gray-600">State-of-the-art facilities and funding opportunities</p>
+                </div>
+
+                <div class="text-center scroll-reveal">
+                    <div class="bg-yellow-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-globe text-3xl text-yellow-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Global Network</h3>
+                    <p class="text-gray-600">Connect with peers and professionals worldwide</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section id="process" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Application Process</h2>
+                <p class="text-xl text-gray-600">Simple steps to start your graduate journey</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center scroll-reveal">
+                    <div class="bg-indigo-600 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                        1
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Choose Program</h3>
+                    <p class="text-gray-600">Select from our diverse range of graduate programs</p>
+                </div>
+
+                <div class="text-center scroll-reveal">
+                    <div class="bg-indigo-600 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                        2
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Prepare Documents</h3>
+                    <p class="text-gray-600">Gather transcripts, letters, and test scores</p>
+                </div>
+
+                <div class="text-center scroll-reveal">
+                    <div class="bg-indigo-600 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                        3
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Submit Application</h3>
+                    <p class="text-gray-600">Complete online application and pay fee</p>
+                </div>
+
+                <div class="text-center scroll-reveal">
+                    <div class="bg-indigo-600 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                        4
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Get Admitted</h3>
+                    <p class="text-gray-600">Receive decision and enroll in your program</p>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center scroll-reveal">
+                <div class="bg-indigo-50 rounded-2xl p-8 max-w-3xl mx-auto">
+                    <h3 class="text-2xl font-bold mb-4">Application Deadlines</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+                        <div class="bg-white p-4 rounded-lg">
+                            <div class="font-semibold text-indigo-600">Fall Semester</div>
+                            <div class="text-gray-600">March 15, 2024</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg">
+                            <div class="font-semibold text-indigo-600">Spring Semester</div>
+                            <div class="text-gray-600">October 15, 2024</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg">
+                            <div class="font-semibold text-indigo-600">Summer Semester</div>
+                            <div class="text-gray-600">February 15, 2024</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="testimonials" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Student Success Stories</h2>
+                <p class="text-xl text-gray-600">Hear from our successful graduates</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg scroll-reveal">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/seed/person1/60/60" alt="Student" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold">Sarah Johnson</h4>
+                            <p class="text-sm text-gray-600">MBA Graduate</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600">"The MBA program transformed my career. The practical approach and industry connections helped me land my dream job at a Fortune 500 company."</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg scroll-reveal">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/seed/person2/60/60" alt="Student" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold">Michael Chen</h4>
+                            <p class="text-sm text-gray-600">Computer Science Graduate</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600">"The cutting-edge curriculum in AI and machine learning prepared me for the tech industry. I'm now leading a team of engineers at a top tech firm."</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg scroll-reveal">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/seed/person3/60/60" alt="Student" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold">Emily Rodriguez</h4>
+                            <p class="text-sm text-gray-600">Public Health Graduate</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600">"The research opportunities and global health initiatives allowed me to make a real impact. I'm now working with WHO on global health policies."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section class="py-20 bg-gradient-to-r from-indigo-600 to-purple-600">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-white mb-6">Ready to Take the Next Step?</h2>
+            <p class="text-xl text-indigo-100 mb-8">Join thousands of successful graduates and advance your career today</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-indigo-600 px-8 py-4 rounded-lg hover:bg-gray-100 transition duration-300 transform hover:scale-105 font-semibold">
+                    Start Your Application
+                </button>
+                <button class="border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white hover:text-indigo-600 transition duration-300 font-semibold">
+                    Schedule a Consultation
+                </button>
+            </div>
+        </div>
+    </section>
+ 
+   
+    <footer id="contact" class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-graduation-cap text-3xl text-indigo-400 mr-3"></i>
+                        <span class="text-xl font-bold">GraduatePro</span>
+                    </div>
+                    <p class="text-gray-400">Excellence in graduate education since 1985</p>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Programs</a></li>
+                        <li><a href="#" class="hover:text-white transition">Admissions</a></li>
+                        <li><a href="#" class="hover:text-white transition">Financial Aid</a></li>
+                        <li><a href="#" class="hover:text-white transition">Student Life</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-phone mr-2"></i> 123456789</li>
+                        <li><i class="fas fa-envelope mr-2"></i> grad@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> Nsic, Okhla</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-facebook text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-twitter text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-linkedin text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-instagram text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; KUNAL SONI</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+      
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                  
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.min-h-screen');
+            parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+
+        
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('Apply') || button.textContent.includes('Application')) {
+                button.addEventListener('click', function() {
+                    alert('Application portal would open here. This is a demonstration.');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

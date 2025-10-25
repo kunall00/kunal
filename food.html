@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasty & Healthy College Food</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4CAF50;
+            --secondary: #FF9800;
+            --dark: #333;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+       
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 120px 0;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #e68900;
+            transform: translateY(-3px);
+        }
+        
+       
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+       
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .category-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .category-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .category-card:hover .category-img img {
+            transform: scale(1.1);
+        }
+        
+        .category-content {
+            padding: 25px;
+        }
+        
+        .category-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .category-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+      
+        .meal-plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .meal-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .meal-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+        }
+        
+        .meal-header h3 {
+            font-size: 1.5rem;
+        }
+        
+        .meal-content {
+            padding: 20px;
+        }
+        
+        .meal-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .meal-item:last-child {
+            border-bottom: none;
+        }
+        
+        .meal-item i {
+            color: var(--secondary);
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+     
+        .tips {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tips h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .tips-list {
+            list-style-type: none;
+        }
+        
+        .tips-list li {
+            padding: 10px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .tips-list li i {
+            color: var(--secondary);
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+        
+        
+        .testimonials {
+            background-color: var(--light);
+        }
+        
+        .testimonial-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '\f10d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            color: rgba(76, 175, 80, 0.1);
+        }
+        
+        .testimonial-content {
+            margin-bottom: 20px;
+            font-style: italic;
+            color: var(--gray);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+       
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 70px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--secondary);
+        }
+        
+        .footer-column p {
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+     
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+      
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+   
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>College Eats</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+        </div>
+    </header>
+
+   
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Tasty & Healthy Food for College Life</h1>
+            <p>Discover delicious, nutritious meals that fuel your studies without breaking the bank. Perfect for busy students who care about their health!</p>
+            <a href="#categories" class="btn">Explore Food Options</a>
+        </div>
+    </section>
+
+    
+    <section class="section" id="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Food Categories</h2>
+                <p>Find the perfect balance of taste and nutrition with our specially curated food categories for college students.</p>
+            </div>
+            <div class="categories">
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Quick Breakfast">
+                    </div>
+                    <div class="category-content">
+                        <h3>Quick Breakfasts</h3>
+                        <p>Start your day right with nutritious breakfasts that take minutes to prepare. Perfect for those early morning classes!</p>
+                        
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Budget Lunches">
+                    </div>
+                    <div class="category-content">
+                        <h3>Budget Lunches</h3>
+                        <p>Delicious and affordable lunch ideas that will keep you energized through afternoon classes without emptying your wallet.</p>
+                        
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src=data:image/jpeg;base64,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 alt="Healthy Snacks">
+                    </div>
+                    <div class="category-content">
+                        <h3>Healthy Snacks</h3>
+                        <p>Smart snack options to fuel your study sessions. Satisfy cravings while nourishing your brain and body.</p>
+                        
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Easy Dinners">
+                    </div>
+                    <div class="category-content">
+                        <h3>Easy Dinners</h3>
+                        <p>Simple yet satisfying dinner recipes that are perfect after a long day of classes. Minimal effort, maximum flavor!</p>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ 
+    <section class="section" id="meals">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sample Meal Plans</h2>
+                <p>Balanced meal ideas to keep you energized and focused throughout your college day.</p>
+            </div>
+            <div class="meal-plans">
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <h3>Study Fuel Plan</h3>
+                    </div>
+                    <div class="meal-content">
+                        <div class="meal-item">
+                            <i class="fas fa-coffee"></i>
+                            <div>
+                                <h4>Breakfast</h4>
+                                <p>Oatmeal with berries and nuts</p>
+                            </div>
+                        </div>
+                        <div class="meal-item">
+                            <i class="fas fa-apple-alt"></i>
+                            <div>
+                                <h4>Snack</h4>
+                                <p>Greek yogurt with honey</p>
+                            </div>
+                        </div>
+                        <div class="meal-item">
+                            <i class="fas fa-hamburger"></i>
+                            <div>
+                                <h4>Lunch</h4>
+                                <p>Quinoa salad with chickpeas</p>
+                            </div>
+                        </div>
+                        <div class="meal-item">
+                            <i class="fas fa-carrot"></i>
+                            <div>
+                                <h4>Snack</h4>
+                                <p>Apple slices with peanut butter</p>
+                            </div>
+                        </div>
+                        <div class="meal-item">
+                            <i class="fas fa-drumstick-bite"></i>
+                            <div>
+                                <h4>Dinner</h4>
+                                <p>Grilled chicken with roasted vegetables</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <h3>Budget Friendly Plan</h3>
+                    </div>
+                    <div class="meal-content">
+                        <div class="meal-item">
+                            <i class="fas fa-coffee"></i>
+                            <div>
+                                <h4>Breakfast</h4>
+                                <p>Scrambled eggs with toast</p>
+                            </div>
+                        </div>
+                        <div class="meal-item">
+                            <i class="fas fa-apple-alt"></i>
+                            <div>
+                                <h4>Snack</h4>
+                                <p>Banana with almond butter</p>
+                            </div>
+                        </div>
+                        <div class="meal-item">
+                            <i class="fas fa-hamburger"></i>
+                            <div>
+                                <h4>Lunch</h4>
+                                <p>Rice and beans with avocado</p>
+                            </div>
+                        </div>
+                        <div class="meal-item">
+                            <i class="fas fa-carrot"></i>
+                            <div>
+                                <h4>Snack</h4>
+                                <p>Carrot sticks with hummus</p>
+                            </div>
+                        </div>
+                        <div class="meal-item">
+                            <i class="fas fa-drumstick-bite"></i>
+                            <div>
+                                <h4>Dinner</h4>
+                                <p>Pasta with tomato sauce and vegetables</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <h3>Quick & Easy Plan</h3>
+                    </div>
+                    <div class="meal-content">
+                        <div class="meal-item">
+                            <i class="fas fa-coffee"></i>
+                            <div>
+                                <h4>Breakfast</h4>
+                                <p>Smoothie with spinach and fruit</p>
+                            </div>
+                        </div>
+                        <div class="meal-item">
+                            <i class="fas fa-apple-alt"></i>
+                            <div>
+                                <h4>Snack</h4>
+                                <p>Trail mix</p>
+                            </div>
+                        </div>
+                        <div class="meal-item">
+                            <i class="fas fa-hamburger"></i>
+                            <div>
+                                <h4>Lunch</h4>
+                                <p>Whole grain wrap with turkey and veggies</p>
+                            </div>
+                        </div>
+                        <div class="meal-item">
+                            <i class="fas fa-carrot"></i>
+                            <div>
+                                <h4>Snack</h4>
+                                <p>Cottage cheese with peaches</p>
+                            </div>
+                        </div>
+                        <div class="meal-item">
+                            <i class="fas fa-drumstick-bite"></i>
+                            <div>
+                                <h4>Dinner</h4>
+                                <p>Stir-fry with tofu and brown rice</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <section class="section" id="tips">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nutrition Tips for College Students</h2>
+                <p>Simple strategies to maintain a healthy diet while managing a busy college schedule.</p>
+            </div>
+            <div class="tips">
+                <h3>Stay Healthy & Energized</h3>
+                <ul class="tips-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Stay hydrated by carrying a reusable water bottle to classes</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Keep healthy snacks like nuts, fruits, and yogurt in your dorm room</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Plan your meals weekly to avoid unhealthy last-minute choices</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Include protein in every meal to stay full and focused longer</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Limit caffeine intake, especially in the afternoon and evening</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Choose whole grains over refined carbs for sustained energy</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Eat a variety of colorful fruits and vegetables for essential nutrients</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Don't skip meals - especially breakfast before morning classes</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+  
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Students Say</h2>
+                <p>Hear from college students who have transformed their eating habits with our tasty and healthy food options.</p>
+            </div>
+            <div class="testimonial-cards">
+                <div class="testimonial-card">
+                    <p class="testimonial-content">"The meal plans helped me stay energized during finals week. I felt more focused and less stressed knowing I was eating well!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Student" class="author-img">
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Psychology Major, Junior</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-content">"As a student athlete, I need nutritious food that doesn't take forever to make. These recipes are perfect for my busy schedule!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Student" class="author-img">
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Biology Major, Sophomore</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-content">"I used to survive on ramen and energy drinks. Now I have delicious, affordable options that actually make me feel good!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Student" class="author-img">
+                        <div class="author-info">
+                            <h4>Jessica Williams</h4>
+                            <p>Engineering Major, Senior</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>College Eats</h3>
+                    <p>Making healthy eating delicious, affordable, and easy for college students everywhere.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Food Categories</a></li>
+                        <li><a href="#meals">Meal Plans</a></li>
+                        <li><a href="#tips">Nutrition Tips</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Recipe Blog</a></li>
+                        <li><a href="#">Budget Shopping Guide</a></li>
+                        <li><a href="#">Meal Prep 101</a></li>
+                        <li><a href="#">Nutrition Calculator</a></li>
+                        <li><a href="#">Cooking Tutorials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> food@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> 123456789</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Nsic, Okhla</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; KUNAL SONI</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+       
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+        
+       
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    
+                    if (mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                    }
+                }
+            });
+        });
+        
+       
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punjab University</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #1a237e;
+            --secondary-color: #ff6f00;
+            --accent-color: #00c853;
+            --text-color: #333;
+            --light-bg: #f5f5f5;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--white);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        
+        
+        .hero {
+            background: linear-gradient(rgba(26, 35, 126, 0.8), rgba(26, 35, 126, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #e65100;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+       
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+       
+        .about {
+            background-color: var(--light-bg);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .course-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .course-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .course-card-content {
+            padding: 25px;
+        }
+        
+        .course-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .course-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .course-card .btn {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+        }
+        
+       
+        .admissions {
+            background-color: var(--light-bg);
+        }
+        
+        .admissions-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .admissions-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .admissions-info ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .admissions-info li {
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+        }
+        
+        .admissions-info li i {
+            color: var(--secondary-color);
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .admissions-form {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .admissions-form h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+       
+        .campus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .campus-card {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .campus-card:hover {
+            transform: translateY(-10px);
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .campus-card:hover .campus-icon {
+            color: var(--white);
+        }
+        
+        .campus-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            transition: color 0.3s ease;
+        }
+        
+        .campus-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+     
+        .contact {
+            background-color: var(--light-bg);
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .contact-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .contact-item i {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+        
+        .contact-item div h4 {
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        
+        .contact-item div p {
+            color: #666;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+        
+        .contact-map {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 400px;
+        }
+        
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+        
+        .footer-column p {
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ddd;
+        }
+        
+      
+        @media (max-width: 992px) {
+            .about-content,
+            .admissions-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+            
+            nav ul {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--primary-color);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .about-text h3,
+            .admissions-info h3,
+            .contact-info h3 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo h1 {
+                font-size: 1.2rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-column h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                
+                <h1>Punjab <span>University</span></h1>
+            </div>
+            
+            
+            
+            
+        
+    </header>
+
+    
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Excellence in Education Since 1882</h2>
+            <p>Punjab University is one of the oldest and most prestigious universities in India, dedicated to providing world-class education and fostering innovation.</p>
+            <a href="#admissions" class="btn">Apply Now</a>
+        </div>
+    </section>
+
+   
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Punjab University</h2>
+                <p>Learn about our rich history, mission, and vision for the future</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>A Legacy of Excellence</h3>
+                    <p>Established in 1882, Punjab University has a long-standing tradition of academic excellence and innovation. With over 140 years of history, we have produced numerous leaders, scholars, and professionals who have made significant contributions to society.</p>
+                    <p>Our mission is to provide quality education that fosters intellectual growth, critical thinking, and ethical values among our students. We are committed to creating an inclusive environment that celebrates diversity and promotes global citizenship.</p>
+                    <p>With state-of-the-art facilities, distinguished faculty, and a vibrant campus life, Punjab University offers a transformative educational experience that prepares students for the challenges of the 21st century.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Punjab University Campus">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="courses" id="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Programs</h2>
+                <p>Explore our wide range of undergraduate, postgraduate, and doctoral programs</p>
+            </div>
+            
+            <div class="courses-grid">
+                <div class="course-card">
+                    <img src="https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Engineering">
+                    <div class="course-card-content">
+                        <h3>Engineering & Technology</h3>
+                        <p>Our engineering programs are designed to equip students with the technical skills and innovative thinking required to solve complex global challenges.</p>
+                      
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Medical Sciences">
+                    <div class="course-card-content">
+                        <h3>Medical Sciences</h3>
+                        <p>Our medical programs combine rigorous academic training with hands-on clinical experience to prepare future healthcare professionals.</p>
+                       
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Business">
+                    <div class="course-card-content">
+                        <h3>Business & Management</h3>
+                        <p>Develop the leadership and analytical skills needed to succeed in today's dynamic business environment with our management programs.</p>
+                        
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                   <img src="data:image/jpeg;base64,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">
+                    <div class="course-card-content">
+                        <h3>Arts & Humanities</h3>
+                        <p>Explore human culture, creativity, and critical thought through our diverse arts and humanities programs.</p>
+                        
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Sciences">
+                    <div class="course-card-content">
+                        <h3>Sciences</h3>
+                        <p>Engage in cutting-edge research and scientific discovery through our comprehensive science programs.</p>
+                       
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Law">
+                    <div class="course-card-content">
+                        <h3>Law & Legal Studies</h3>
+                        <p>Prepare for a career in law with our rigorous legal education programs that emphasize ethics and justice.</p>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="admissions" id="admissions">
+        <div class="container">
+            <div class="section-title">
+                <h2>Admissions</h2>
+                <p>Join our community of scholars and innovators</p>
+            </div>
+            
+            <div class="admissions-content">
+                <div class="admissions-info">
+                    <h3>How to Apply</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Check eligibility criteria for your desired program</li>
+                        <li><i class="fas fa-check-circle"></i> Complete the online application form</li>
+                        <li><i class="fas fa-check-circle"></i> Submit required documents and fees</li>
+                        <li><i class="fas fa-check-circle"></i> Appear for entrance examination (if applicable)</li>
+                        <li><i class="fas fa-check-circle"></i> Attend counseling and document verification</li>
+                        <li><i class="fas fa-check-circle"></i> Complete enrollment and fee payment</li>
+                    </ul>
+                    
+                    <h3>Important Dates</h3>
+                    <ul>
+                        <li><i class="fas fa-calendar-alt"></i> Application Opens: March 1, 2024</li>
+                        <li><i class="fas fa-calendar-alt"></i> Application Deadline: June 30, 2024</li>
+                        <li><i class="fas fa-calendar-alt"></i> Entrance Exams: July 15-30, 2024</li>
+                        <li><i class="fas fa-calendar-alt"></i> Counseling: August 10-25, 2024</li>
+                        <li><i class="fas fa-calendar-alt"></i> Classes Begin: September 1, 2024</li>
+                    </ul>
+                </div>
+                
+                <div class="admissions-form">
+                    <h3>Request Information</h3>
+                    <form id="info-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="program">Program of Interest</label>
+                            <select id="program" name="program" required>
+                                <option value="">Select a Program</option>
+                                <option value="engineering">Engineering & Technology</option>
+                                <option value="medical">Medical Sciences</option>
+                                <option value="business">Business & Management</option>
+                                <option value="arts">Arts & Humanities</option>
+                                <option value="sciences">Sciences</option>
+                                <option value="law">Law & Legal Studies</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your academic interests and goals..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Submit Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="campus" id="campus">
+        <div class="container">
+            <div class="section-title">
+                <h2>Campus Life</h2>
+                <p>Experience a vibrant and enriching campus environment</p>
+            </div>
+            
+            <div class="campus-grid">
+                <div class="campus-card">
+                    <div class="campus-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3>Libraries</h3>
+                    <p>Access to extensive collections of books, journals, and digital resources across multiple libraries on campus.</p>
+                </div>
+                
+                <div class="campus-card">
+                    <div class="campus-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Sports & Fitness</h3>
+                    <p>State-of-the-art sports facilities including gyms, swimming pools, and fields for various sports activities.</p>
+                </div>
+                
+                <div class="campus-card">
+                    <div class="campus-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Student Clubs</h3>
+                    <p>Join over 100 student clubs and organizations covering academic, cultural, and recreational interests.</p>
+                </div>
+                
+                <div class="campus-card">
+                    <div class="campus-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h3>Residential Life</h3>
+                    <p>Comfortable and secure hostel accommodations with modern amenities and a vibrant community atmosphere.</p>
+                </div>
+                
+                <div class="campus-card">
+                    <div class="campus-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Dining</h3>
+                    <p>A variety of dining options offering nutritious and delicious meals to cater to diverse tastes and dietary needs.</p>
+                </div>
+                
+                <div class="campus-card">
+                    <div class="campus-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <h3>Health Services</h3>
+                    <p>Comprehensive healthcare facilities including a campus hospital and counseling services for student well-being.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with us for any inquiries or assistance</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Punjab University, Sector 14, Chandigarh, 160014, India</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 172 253 4818</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@pu.ac.in</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Office Hours</h4>
+                            <p>Monday - Friday: 9:00 AM - 5:00 PM</p>
+                            <p>Saturday: 9:00 AM - 1:00 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3430.272918541478!2d76.76358031511936!3d30.748941981638874!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390fed0be66ec96b%3A0xa5ff67f9527319fe!2sPanjab%20University!5e0!3m2!1sen!2sin!4v1689265879320!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Punjab University</h3>
+                    <p>Established in 1882, Punjab University is one of India's oldest and most prestigious institutions of higher learning.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#courses">Programs</a></li>
+                        <li><a href="#admissions">Admissions</a></li>
+                        <li><a href="#campus">Campus Life</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Library</a></li>
+                        <li><a href="#">Research</a></li>
+                        <li><a href="#">Alumni</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">News & Events</a></li>
+                        <li><a href="#">Give to PU</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter to receive updates on programs, events, and news.</p>
+                    <form id="newsletter-form">
+                        <div class="form-group">
+                            <input type="email" placeholder="Your email address" required>
+                        </div>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; KUNAL SONI</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+       
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+        
+        mobileMenu.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        
+        document.querySelectorAll('#nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        
+        document.getElementById('info-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your interest! We will contact you soon with more information.');
+            this.reset();
+        });
+        
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for subscribing to our newsletter!');
+            this.reset();
+        });
+        
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

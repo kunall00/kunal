@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebDev </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .tech-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .tech-card:hover {
+            transform: scale(1.05);
+            border-color: #667eea;
+        }
+        
+        .progress-bar {
+            transition: width 2s ease-in-out;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .dark {
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+        
+        .dark .bg-white {
+            background-color: #2d2d2d !important;
+        }
+        
+        .dark .text-gray-600 {
+            color: #a0a0a0 !important;
+        }
+        
+        .dark .text-gray-800 {
+            color: #ffffff !important;
+        }
+        
+        .dark .border-gray-200 {
+            border-color: #404040 !important;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .typing-animation {
+            overflow: hidden;
+            border-right: 3px solid #667eea;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #667eea }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 transition-colors duration-300">
+    
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-code text-2xl text-purple-600"></i>
+                    <span class="text-xl font-bold gradient-text">WebDev </span>
+                </div>
+                
+                
+                
+                <div class="flex items-center space-x-4">
+                    <button id="darkModeToggle" class="p-2 rounded-lg hover:bg-gray-100 transition">
+                        <i class="fas fa-moon text-gray-600"></i>
+                    </button>
+                    <button id="mobileMenuToggle" class="md:hidden p-2">
+                        <i class="fas fa-bars text-gray-600"></i>
+                    </button>
+                </div>
+            </div>
+            
+           
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4">
+                <a href="#home" class="block py-2 text-gray-600 hover:text-purple-600 transition">Home</a>
+                <a href="#services" class="block py-2 text-gray-600 hover:text-purple-600 transition">Services</a>
+                <a href="#portfolio" class="block py-2 text-gray-600 hover:text-purple-600 transition">Portfolio</a>
+                <a href="#skills" class="block py-2 text-gray-600 hover:text-purple-600 transition">Skills</a>
+                <a href="#about" class="block py-2 text-gray-600 hover:text-purple-600 transition">About</a>
+                <a href="#contact" class="block py-2 text-gray-600 hover:text-purple-600 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20">
+        <div class="container mx-auto px-6 py-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h1 class="text-5xl md:text-6xl font-bold text-gray-800 mb-6">
+                        Crafting Digital
+                        <span class="gradient-text">Experiences</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 typing-animation">
+                        Building modern, responsive, and user-friendly web applications
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="hero-gradient text-white px-8 py-3 rounded-full font-semibold hover:opacity-90 transition transform hover:scale-105">
+                            Get Started
+                        </button>
+                       
+                    </div>
+                    <div class="mt-12 flex items-center space-x-8">
+                        <div class="text-center">
+                            <h3 class="text-3xl font-bold text-gray-800 counter" data-target="150">0</h3>
+                            <p class="text-gray-600">Projects Completed</p>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-3xl font-bold text-gray-800 counter" data-target="98">0</h3>
+                            <p class="text-gray-600">Happy Clients</p>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-3xl font-bold text-gray-800 counter" data-target="5">0</h3>
+                            <p class="text-gray-600">Years Experience</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="floating">
+                        <img src="https://picsum.photos/seed/webdev/600/400" alt="Web Development" class="rounded-2xl shadow-2xl">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Best Practices</p>
+                                <p class="text-sm text-gray-600">Clean & Efficient Code</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+   
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Services</h2>
+                <p class="text-xl text-gray-600">Comprehensive web development solutions tailored to your needs</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-gray-50 p-8 rounded-2xl fade-in">
+                    <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-laptop-code text-2xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Frontend Development</h3>
+                    <p class="text-gray-600 mb-6">Creating stunning, responsive user interfaces with modern frameworks like React, Vue, and Angular.</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>React & Vue.js</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Responsive Design</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>UI/UX Implementation</li>
+                    </ul>
+                </div>
+                
+                <div class="card-hover bg-gray-50 p-8 rounded-2xl fade-in">
+                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-server text-2xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Backend Development</h3>
+                    <p class="text-gray-600 mb-6">Building robust server-side applications with scalable architecture and secure APIs.</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Node.js & Python</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Database Design</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>API Development</li>
+                    </ul>
+                </div>
+                
+                <div class="card-hover bg-gray-50 p-8 rounded-2xl fade-in">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-mobile-alt text-2xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Mobile Development</h3>
+                    <p class="text-gray-600 mb-6">Developing cross-platform mobile applications with native performance and modern design.</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>React Native</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Flutter</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>PWA Development</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+   
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Tech Stack</h2>
+                <p class="text-xl text-gray-600">Technologies we master to deliver exceptional results</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <div class="tech-card bg-white p-6 rounded-xl border-2 border-gray-200 text-center fade-in">
+                    <i class="fab fa-html5 text-4xl text-orange-500 mb-2"></i>
+                    <p class="font-semibold">HTML5</p>
+                </div>
+                <div class="tech-card bg-white p-6 rounded-xl border-2 border-gray-200 text-center fade-in">
+                    <i class="fab fa-css3-alt text-4xl text-blue-500 mb-2"></i>
+                    <p class="font-semibold">CSS3</p>
+                </div>
+                <div class="tech-card bg-white p-6 rounded-xl border-2 border-gray-200 text-center fade-in">
+                    <i class="fab fa-js text-4xl text-yellow-500 mb-2"></i>
+                    <p class="font-semibold">JavaScript</p>
+                </div>
+                <div class="tech-card bg-white p-6 rounded-xl border-2 border-gray-200 text-center fade-in">
+                    <i class="fab fa-react text-4xl text-cyan-500 mb-2"></i>
+                    <p class="font-semibold">React</p>
+                </div>
+                <div class="tech-card bg-white p-6 rounded-xl border-2 border-gray-200 text-center fade-in">
+                    <i class="fab fa-node-js text-4xl text-green-600 mb-2"></i>
+                    <p class="font-semibold">Node.js</p>
+                </div>
+                <div class="tech-card bg-white p-6 rounded-xl border-2 border-gray-200 text-center fade-in">
+                    <i class="fab fa-python text-4xl text-blue-600 mb-2"></i>
+                    <p class="font-semibold">Python</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Recent Projects</h2>
+                <p class="text-xl text-gray-600">Showcase of our latest work</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg card-hover fade-in">
+                    <img src="https://picsum.photos/seed/project1/400/300" alt="Project 1" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white">
+                            <h3 class="text-xl font-bold mb-2">E-Commerce Platform</h3>
+                            <p class="text-sm">Modern online shopping experience</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg card-hover fade-in">
+                    <img src="https://picsum.photos/seed/project2/400/300" alt="Project 2" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white">
+                            <h3 class="text-xl font-bold mb-2">SaaS Dashboard</h3>
+                            <p class="text-sm">Analytics and management platform</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg card-hover fade-in">
+                    <img src="https://picsum.photos/seed/project3/400/300" alt="Project 3" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white">
+                            <h3 class="text-xl font-bold mb-2">Social Media App</h3>
+                            <p class="text-sm">Real-time social networking</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    
+    <section id="skills" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Technical Skills</h2>
+                <p class="text-xl text-gray-600">Expertise across the full development stack</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto space-y-8">
+                <div class="fade-in">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-semibold text-gray-800">Frontend Development</span>
+                        <span class="text-gray-600">95%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="progress-bar hero-gradient h-3 rounded-full" data-width="95%"></div>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-semibold text-gray-800">Backend Development</span>
+                        <span class="text-gray-600">90%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="progress-bar hero-gradient h-3 rounded-full" data-width="90%"></div>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-semibold text-gray-800">UI/UX Design</span>
+                        <span class="text-gray-600">85%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="progress-bar hero-gradient h-3 rounded-full" data-width="85%"></div>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-semibold text-gray-800">Database Management</span>
+                        <span class="text-gray-600">80%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="progress-bar hero-gradient h-3 rounded-full" data-width="80%"></div>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-semibold text-gray-800">DevOps & Deployment</span>
+                        <span class="text-gray-600">75%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="progress-bar hero-gradient h-3 rounded-full" data-width="75%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <img src="https://picsum.photos/seed/about/500/400" alt="About Us" class="rounded-2xl shadow-xl">
+                </div>
+                <div class="fade-in">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-6">About WebDev </h2>
+                    <p class="text-gray-600 mb-6">
+                        We are a team of passionate web developers dedicated to creating digital experiences that make a difference. With years of experience in the industry, we've helped businesses of all sizes establish their online presence and achieve their digital goals.
+                    </p>
+                    <p class="text-gray-600 mb-8">
+                        Our approach combines cutting-edge technology with creative design to deliver solutions that are not only functional but also visually stunning and user-friendly.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <i class="fas fa-rocket text-3xl text-purple-600 mb-2"></i>
+                            <h4 class="font-semibold">Fast Delivery</h4>
+                            <p class="text-sm text-gray-600">Quick turnaround times</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-shield-alt text-3xl text-purple-600 mb-2"></i>
+                            <h4 class="font-semibold">Secure Code</h4>
+                            <p class="text-sm text-gray-600">Industry best practices</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-headset text-3xl text-purple-600 mb-2"></i>
+                            <h4 class="font-semibold">24/7 Support</h4>
+                            <p class="text-sm text-gray-600">Always here to help</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-sync text-3xl text-purple-600 mb-2"></i>
+                            <h4 class="font-semibold">Continuous Updates</h4>
+                            <p class="text-sm text-gray-600">Stay ahead of trends</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+   
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Get In Touch</h2>
+                <p class="text-xl text-gray-600">Let's discuss your next project</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 fade-in">
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-600 transition" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-600 transition" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Subject</label>
+                            <input type="text" id="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-600 transition" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Message</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-600 transition resize-none" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full hero-gradient text-white py-4 rounded-lg font-semibold hover:opacity-90 transition transform hover:scale-105">
+                            Send Message
+                        </button>
+                    </form>
+                    
+                    <div id="formMessage" class="mt-6 p-4 rounded-lg hidden"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8 mt-12">
+                    <div class="text-center fade-in">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-envelope text-2xl text-purple-600"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Email</h4>
+                        <p class="text-gray-600">hello@webdev.com</p>
+                    </div>
+                    
+                    <div class="text-center fade-in">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-phone text-2xl text-purple-600"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Phone</h4>
+                        <p class="text-gray-600">123456789</p>
+                    </div>
+                    
+                    <div class="text-center fade-in">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-map-marker-alt text-2xl text-purple-600"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Location</h4>
+                        <p class="text-gray-600">Delhi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+   
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-code text-2xl text-purple-400"></i>
+                        <span class="text-xl font-bold">WebDev</span>
+                    </div>
+                    <p class="text-gray-400">Creating digital experiences that inspire and engage.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-purple-400 transition">Home</a></li>
+                        <li><a href="#services" class="hover:text-purple-400 transition">Services</a></li>
+                        <li><a href="#portfolio" class="hover:text-purple-400 transition">Portfolio</a></li>
+                        <li><a href="#contact" class="hover:text-purple-400 transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Frontend Development</li>
+                        <li>Backend Development</li>
+                        <li>Mobile Development</li>
+                        <li>UI/UX Design</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; KUNAL SONI</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        const icon = darkModeToggle.querySelector('i');
+        
+        darkModeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark');
+            if (body.classList.contains('dark')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+        
+        
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+        
+        
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+        
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / speed;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(() => animateCounters(), 10);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        };
+        
+      
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    
+                    if (entry.target.querySelector('.counter')) {
+                        animateCounters();
+                    }
+                    
+                
+                    if (entry.target.querySelector('.progress-bar')) {
+                        const progressBars = entry.target.querySelectorAll('.progress-bar');
+                        progressBars.forEach(bar => {
+                            const width = bar.getAttribute('data-width');
+                            setTimeout(() => {
+                                bar.style.width = width;
+                            }, 200);
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+        
+       
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+          
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+           
+            if (!name || !email || !subject || !message) {
+                showFormMessage('Please fill in all fields.', 'error');
+                return;
+            }
+            
+          
+            showFormMessage('Sending message...', 'info');
+            
+            setTimeout(() => {
+                showFormMessage('Thank you for your message! We\'ll get back to you soon.', 'success');
+                contactForm.reset();
+            }, 2000);
+        });
+        
+        function showFormMessage(message, type) {
+            formMessage.textContent = message;
+            formMessage.classList.remove('hidden', 'bg-green-100', 'text-green-700', 'bg-red-100', 'text-red-700', 'bg-blue-100', 'text-blue-700');
+            
+            if (type === 'success') {
+                formMessage.classList.add('bg-green-100', 'text-green-700');
+            } else if (type === 'error') {
+                formMessage.classList.add('bg-red-100', 'text-red-700');
+            } else {
+                formMessage.classList.add('bg-blue-100', 'text-blue-700');
+            }
+            
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+            }, 5000);
+        }
+        
+       
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>

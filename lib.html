@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> College Library</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+       
+        header {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        
+        .hero {
+            background: linear-gradient(rgba(30, 58, 138, 0.85), rgba(30, 58, 138, 0.9)), url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-container input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .search-container button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .search-container button:hover {
+            background: var(--primary);
+        }
+
+       
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            padding: 3rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+       
+        .services {
+            padding: 3rem 5%;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+       
+        .resources {
+            padding: 3rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .resource-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tab-btn {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .resource-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .resource-info {
+            padding: 1.5rem;
+        }
+
+        .resource-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .resource-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .resource-btn {
+            display: inline-block;
+            background: var(--light);
+            color: var(--secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .resource-btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+       
+        .hours {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 5%;
+        }
+
+        .hours-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .hours-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .hours-card h3 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hours-card ul {
+            list-style: none;
+        }
+
+        .hours-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .hours-card li:last-child {
+            border-bottom: none;
+        }
+
+        .hours-card .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 5% 1rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-col a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 1rem 3%;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                padding: 1rem 0;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.5s;
+            }
+
+            nav ul.active {
+                max-height: 500px;
+            }
+
+            nav ul li {
+                width: 100%;
+                text-align: center;
+                padding: 0.75rem 0;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .search-container {
+                flex-direction: column;
+                border-radius: 10px;
+            }
+
+            .search-container input {
+                border-radius: 10px 10px 0 0;
+            }
+
+            .search-container button {
+                border-radius: 0 0 10px 10px;
+                padding: 0.75rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .resource-tabs {
+                gap: 0.25rem;
+            }
+
+            .tab-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 3rem 3%;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                padding: 2rem 3%;
+            }
+
+            .services {
+                padding: 2rem 3%;
+            }
+
+            .resources {
+                padding: 2rem 3%;
+            }
+
+            .hours {
+                padding: 2rem 3%;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+   
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <h1>College Library</h1>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+        </div>
+    </header>
+
+    
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Welcome to College Library</h2>
+            <p>Your gateway to knowledge, research, and academic excellence</p>
+            <div class="search-container">
+                <input type="text" placeholder="Search for books, articles, journals..." id="searchInput">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </section>
+
+  
+    <section class="stats">
+        <div class="stat-card">
+            <i class="fas fa-book"></i>
+            <h3>250,000+</h3>
+            <p>Books & Resources</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <h3>15,000+</h3>
+            <p>Active Members</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-laptop"></i>
+            <h3>200+</h3>
+            <p>Computers & Devices</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-calendar-check"></i>
+            <h3>365</h3>
+            <p>Days Open</p>
+        </div>
+    </section>
+
+   
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>Our Services</h2>
+            <p>We offer a wide range of services to support your academic journey</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-book-reader"></i>
+                <h3>Book Borrowing</h3>
+                <p>Borrow books for up to 4 weeks with renewal options. Access our extensive collection of physical and digital resources.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-wifi"></i>
+                <h3>Free Wi-Fi</h3>
+                <p>High-speed internet access throughout the library. Connect your devices and work seamlessly in our study spaces.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h3>Research Assistance</h3>
+                <p>Our expert librarians are available to help you with research projects, citations, and finding relevant resources.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-print"></i>
+                <h3>Printing & Scanning</h3>
+                <p>Access to printers, scanners, and photocopy machines. Students receive a monthly printing quota.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-users-cog"></i>
+                <h3>Study Rooms</h3>
+                <p>Reserve group study rooms equipped with whiteboards and presentation technology for collaborative work.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-laptop-code"></i>
+                <h3>Computer Labs</h3>
+                <p>State-of-the-art computer labs with specialized software for research, design, and programming needs.</p>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="resources" id="resources">
+        <div class="section-header">
+            <h2>Library Resources</h2>
+            <p>Explore our extensive collection of academic resources</p>
+        </div>
+        
+        <div class="resource-tabs">
+            <button class="tab-btn active" data-tab="books">Books</button>
+            <button class="tab-btn" data-tab="journals">Journals</button>
+            <button class="tab-btn" data-tab="databases">Databases</button>
+            <button class="tab-btn" data-tab="media">Media</button>
+        </div>
+        
+        <div class="tab-content active" id="books">
+            <div class="resource-card">
+                <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Book Cover">
+                <div class="resource-info">
+                    <h3>Introduction to Computer Science</h3>
+                    <p>Comprehensive guide to programming fundamentals and algorithms</p>
+                   
+                </div>
+            </div>
+            <div class="resource-card">
+                <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1184&q=80" alt="Book Cover">
+                <div class="resource-info">
+                    <h3>Modern World History</h3>
+                    <p>Exploration of key events that shaped our contemporary world</p>
+                    
+                </div>
+            </div>
+            <div class="resource-card">
+                <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Book Cover">
+                <div class="resource-info">
+                    <h3>Advanced Calculus</h3>
+                    <p>Mathematical concepts and applications for engineering students</p>
+                    
+                </div>
+            </div>
+            <div class="resource-card">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Book Cover">
+                <div class="resource-info">
+                    <h3>Psychology of Learning</h3>
+                    <p>Cognitive processes and educational psychology principles</p>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="journals">
+            <div class="resource-card">
+                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Journal Cover">
+                <div class="resource-info">
+                    <h3>Science Journal</h3>
+                    <p>Peer-reviewed research in natural sciences and technology</p>
+                    
+                </div>
+            </div>
+            <div class="resource-card">
+                <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1176&q=80" alt="Journal Cover">
+                <div class="resource-info">
+                    <h3>Business Review</h3>
+                    <p>Latest trends and research in business and economics</p>
+                    
+                </div>
+            </div>
+            <div class="resource-card">
+                <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1173&q=80" alt="Journal Cover">
+                <div class="resource-info">
+                    <h3>Medical Quarterly</h3>
+                    <p>Clinical research and advances in medical science</p>
+                    
+                </div>
+            </div>
+            <div class="resource-card">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Journal Cover">
+                <div class="resource-info">
+                    <h3>Education Today</h3>
+                    <p>Innovative teaching methods and educational research</p>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="databases">
+            <div class="resource-card">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Database">
+                <div class="resource-info">
+                    <h3>Academic Search Complete</h3>
+                    <p>Multi-disciplinary database with full-text articles</p>
+                    
+                </div>
+            </div>
+            <div class="resource-card">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Database">
+                <div class="resource-info">
+                    <h3>JSTOR</h3>
+                    <p>Archival collection of academic journals and books</p>
+                    
+                </div>
+            </div>
+            <div class="resource-card">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Database">
+                <div class="resource-info">
+                    <h3>IEEE Xplore</h3>
+                    <p>Technical literature in engineering and technology</p>
+                    
+                </div>
+            </div>
+            <div class="resource-card">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Database">
+                <div class="resource-info">
+                    <h3>ProQuest</h3>
+                    <p>Dissertations, theses, and scholarly publications</p>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="media">
+            <div class="resource-card">
+               <img src=data:image/jpeg;base64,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 alt="media">
+                <div class="resource-info">
+                    <h3>Documentary Collection</h3>
+                    <p>Educational documentaries on various subjects</p>
+                   
+                </div>
+            </div>
+            <div class="resource-card">
+                <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Media">
+                <div class="resource-info">
+                    <h3>Audiobooks</h3>
+                    <p>Extensive collection of fiction and non-fiction audiobooks</p>
+                   
+                </div>
+            </div>
+            <div class="resource-card">
+                <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Media">
+                <div class="resource-info">
+                    <h3>Language Learning</h3>
+                    <p>Interactive language courses and learning materials</p>
+                   
+                </div>
+            </div>
+            <div class="resource-card">
+                <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Media">
+                <div class="resource-info">
+                    <h3>Music Collection</h3>
+                    <p>Classical, jazz, and world music recordings</p>
+                   
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="hours" id="hours">
+        <div class="hours-container">
+            <div class="hours-card">
+                <h3><i class="fas fa-clock"></i> Library Hours</h3>
+                <ul>
+                    <li>Monday - Thursday <span class="highlight">8:00 AM - 10:00 PM</span></li>
+                    <li>Friday <span>8:00 AM - 6:00 PM</span></li>
+                    <li>Saturday <span>10:00 AM - 5:00 PM</span></li>
+                    <li>Sunday <span>12:00 PM - 8:00 PM</span></li>
+                </ul>
+            </div>
+            <div class="hours-card">
+                <h3><i class="fas fa-headset"></i> Research Help</h3>
+                <ul>
+                    <li>Monday - Friday <span class="highlight">9:00 AM - 5:00 PM</span></li>
+                    <li>Saturday <span>10:00 AM - 2:00 PM</span></li>
+                    <li>Sunday <span>Closed</span></li>
+                </ul>
+            </div>
+            <div class="hours-card">
+                <h3><i class="fas fa-laptop"></i> Computer Lab</h3>
+                <ul>
+                    <li>Monday - Friday <span class="highlight">8:00 AM - 9:00 PM</span></li>
+                    <li>Saturday <span>10:00 AM - 5:00 PM</span></li>
+                    <li>Sunday <span>12:00 PM - 6:00 PM</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Central College Library</h3>
+                <p>Your gateway to knowledge and academic excellence. Supporting students and faculty with comprehensive resources and services.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Library Catalog</a></li>
+                    <li><a href="#">Research Guides</a></li>
+                    <li><a href="#">Citation Help</a></li>
+                    <li><a href="#">Interlibrary Loan</a></li>
+                    <li><a href="#">Library Workshops</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">E-Books</a></li>
+                    <li><a href="#">Online Journals</a></li>
+                    <li><a href="#">Streaming Media</a></li>
+                    <li><a href="#">Special Collections</a></li>
+                    <li><a href="#">Digital Archives</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Nsic, Okhla</li>
+                    <li><i class="fas fa-phone"></i> 123456789</li>
+                    <li><i class="fas fa-envelope"></i> library@gmail.com</li>
+                    <li><i class="fas fa-globe"></i> www.library.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy;KUNAL SONI</p>
+        </div>
+    </footer>
+
+    <script>
+       
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+       
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+              
+                btn.classList.add('active');
+                
+                
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+       
+        const searchBtn = document.getElementById('searchBtn');
+        const searchInput = document.getElementById('searchInput');
+        
+        searchBtn.addEventListener('click', () => {
+            const searchTerm = searchInput.value.trim();
+            if (searchTerm) {
+                alert(`Searching for: "${searchTerm}"\n\nIn a real application, this would perform a search in the library catalog.`);
+                searchInput.value = '';
+            }
+        });
+        
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchBtn.click();
+            }
+        });
+
+       
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                   
+                    navMenu.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
